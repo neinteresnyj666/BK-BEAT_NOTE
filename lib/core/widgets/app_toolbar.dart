@@ -31,7 +31,7 @@ class AppToolbar extends StatelessWidget {
             horizontal:
                 MediaQuery.sizeOf(context).width < AppBreakpoints.compact
                 ? AppSpacing.md
-                : AppSpacing.lg,
+                : 28,
           ),
       decoration: BoxDecoration(
         color: color ?? theme.colorScheme.surface,

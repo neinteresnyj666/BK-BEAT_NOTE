@@ -34,7 +34,7 @@ class StaffPainter extends CustomPainter {
     final shortest = tokens.map((t) => t.duration).reduce(math.min);
     // Dense tuplets need a minimum readable gap even when zoomed out.
     return math.max(
-      math.max(240, bar.lengthTicks / 960 * 160) * zoom,
+      math.max(240, bar.lengthTicks / 960 * 152) * zoom,
       bar.lengthTicks / shortest * 18 + 60,
     );
   }

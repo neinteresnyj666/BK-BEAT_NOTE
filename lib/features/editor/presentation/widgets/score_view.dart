@@ -22,21 +22,27 @@ class ScoreView extends ConsumerWidget {
     );
     return Semantics(
       label: 'Drum score. Hands stems up, feet stems down. All instruments are included.',
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: GestureDetector(
-          onTapUp: (details) {
-            final note = painter.noteAt(details.localPosition);
-            if (note != null) {
-              ref
-                  .read(editorControllerProvider.notifier)
-                  .selectNote(measureId: note.measureId, noteId: note.noteId);
-            }
-          },
-          child: CustomPaint(
-            key: const Key('staff-score'),
-            painter: painter,
-            size: Size(painter.width, StaffPainter.height),
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: context.isCompact ? 0 : 120,
+          right: context.isCompact ? 0 : 24,
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: GestureDetector(
+            onTapUp: (details) {
+              final note = painter.noteAt(details.localPosition);
+              if (note != null) {
+                ref
+                    .read(editorControllerProvider.notifier)
+                    .selectNote(measureId: note.measureId, noteId: note.noteId);
+              }
+            },
+            child: CustomPaint(
+              key: const Key('staff-score'),
+              painter: painter,
+              size: Size(painter.width, 200),
+            ),
           ),
         ),
       ),

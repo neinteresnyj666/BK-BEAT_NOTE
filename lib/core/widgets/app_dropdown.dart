@@ -101,7 +101,7 @@ class _DropdownTrigger extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final TextTheme text = theme.textTheme;
     return Container(
-      height: 34,
+      height: 38,
       padding: const EdgeInsets.only(left: 10, right: 6),
       decoration: BoxDecoration(
         color: Colors.transparent,
@@ -129,7 +129,7 @@ class _DropdownTrigger extends StatelessWidget {
           Text(
             label,
             style: text.titleSmall?.copyWith(
-              fontSize: 12,
+              fontSize: context.isCompact ? 12 : 14,
               color: theme.colorScheme.onSurface,
             ),
           ),

@@ -36,11 +36,18 @@ class EditorTransportBar extends ConsumerWidget {
         final bool compact = constraints.maxWidth < 600;
         final bool showStats = constraints.maxWidth >= 780;
         return AppToolbar(
-          height: compact ? 52 : 54,
-          color: palette.background,
+          height: compact ? 52 : 56,
+          color: Colors.transparent,
           child: Row(
             children: <Widget>[
               IconButton(
+                style: IconButton.styleFrom(
+                  minimumSize: Size(compact ? 40 : 66, 38),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  side: BorderSide(color: palette.borderStrong),
+                ),
                 tooltip: ref.watch(playbackProvider).playing
                     ? 'Stop playback'
                     : 'Play pattern',
@@ -74,7 +81,7 @@ class EditorTransportBar extends ConsumerWidget {
                   '${state.pattern.measureCount.toString().padLeft(2, '0')} MEASURES',
                   style: StudioTypography.overline(
                     palette,
-                    color: palette.textDisabled,
+                    color: palette.textSecondary,
                   ),
                 ),
             ],

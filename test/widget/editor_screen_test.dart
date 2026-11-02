@@ -154,7 +154,7 @@ void main() {
     await pumpApp(tester, container);
 
     final Rect help = tester.getRect(find.byTooltip('Help and shortcuts'));
-    expect(help.right, closeTo(1424, 1));
+    expect(help.right, closeTo(1412, 1));
     expect(tester.takeException(), isNull);
   });
 
@@ -254,3 +254,4 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+

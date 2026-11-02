@@ -1,3 +1,5 @@
+import '../../../../app/widgets/studio_brand.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
@@ -31,6 +33,8 @@ class _StudioHelpDialog extends StatelessWidget {
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          const StudioBrand(),
+          const SizedBox(height: 24),
           _SectionLabel(label: 'WRITE', palette: palette),
           const SizedBox(height: AppSpacing.sm),
           _HelpBullet(

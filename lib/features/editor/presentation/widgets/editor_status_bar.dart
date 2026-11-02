@@ -12,11 +12,9 @@ class EditorStatusBar extends ConsumerWidget {
     final pattern = ref.watch(editorControllerProvider).pattern;
     final saved = ref.watch(savedPatternProvider) == pattern;
     return Container(
-      height: 30,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: context.studio.border)),
-      ),
+      height: 46,
+      padding: const EdgeInsets.symmetric(horizontal: 28),
+      decoration: BoxDecoration(color: Colors.transparent),
       child: Row(
         children: [
           Icon(

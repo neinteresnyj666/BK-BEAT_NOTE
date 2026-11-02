@@ -74,9 +74,9 @@ class _EditorWorkspaceState extends State<EditorWorkspace> {
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool compact = constraints.maxWidth < AppBreakpoints.compact;
         final EdgeInsets margin = EdgeInsets.fromLTRB(
-          compact ? AppSpacing.sm + 2 : AppSpacing.lg,
+          compact ? AppSpacing.sm + 2 : 22,
           compact ? AppSpacing.sm : AppSpacing.md,
-          compact ? AppSpacing.sm + 2 : AppSpacing.lg,
+          compact ? AppSpacing.sm + 2 : 22,
           compact ? AppSpacing.sm : AppSpacing.lg,
         );
         final double surfaceWidth = math.max(
@@ -99,6 +99,7 @@ class _EditorWorkspaceState extends State<EditorWorkspace> {
           zoom: widget.state.zoom,
           isCompact: compact,
           viewportWidth: canvasViewport,
+          maxAutoGrowth: .62,
         );
         final double canvasWidth = math.max(
           canvasViewport,
@@ -111,16 +112,22 @@ class _EditorWorkspaceState extends State<EditorWorkspace> {
 
         return Padding(
           padding: margin,
-          child: DecoratedBox(
+          child: Container(
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: palette.borderStrong.withValues(alpha: .7),
+              ),
+            ),
             decoration: BoxDecoration(
               color: palette.canvas,
-              borderRadius: BorderRadius.circular(AppRadii.lg),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: palette.borderStrong.withValues(alpha: 0.7),
               ),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadii.lg - 1),
+              borderRadius: BorderRadius.circular(15),
               child: Scrollbar(
                 controller: _vertical,
                 child: SingleChildScrollView(

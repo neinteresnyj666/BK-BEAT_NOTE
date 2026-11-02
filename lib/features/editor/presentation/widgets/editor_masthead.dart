@@ -37,8 +37,8 @@ class EditorMasthead extends StatelessWidget {
         final bool compact = constraints.maxWidth < 600;
         final bool showTitle = constraints.maxWidth >= 660;
         return AppToolbar(
-          height: compact ? 52 : 56,
-          color: palette.surface,
+          height: compact ? 60 : 82,
+          color: Colors.transparent,
           child: Row(
             children: <Widget>[
               if (compact)
@@ -77,7 +77,7 @@ class EditorMasthead extends StatelessWidget {
                         style: StudioTypography.overline(
                           palette,
                           color: palette.textDisabled,
-                        ).copyWith(fontSize: 8.5, letterSpacing: 0.7),
+                        ).copyWith(fontSize: 10, letterSpacing: 0.7),
                       ),
                     ],
                   ),
@@ -89,7 +89,7 @@ class EditorMasthead extends StatelessWidget {
                 icon: Icons.undo_rounded,
                 tooltip: 'Undo (${PlatformShortcuts.undo})',
                 onPressed: state.canUndo ? onUndo : null,
-                size: compact ? 36 : 38,
+                size: compact ? 36 : 46,
               ),
               const SizedBox(width: AppSpacing.xs),
               AppIconButton(

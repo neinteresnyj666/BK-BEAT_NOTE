@@ -1,3 +1,5 @@
+import 'app/widgets/studio_brand.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -86,7 +88,9 @@ class _StartupState extends State<_Startup> {
                   : const Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(),
+                        StudioBrand(),
+                        SizedBox(height: 24),
+                        CircularProgressIndicator(strokeWidth: 2),
                         SizedBox(height: 16),
                         Text('Opening your studio…'),
                       ],

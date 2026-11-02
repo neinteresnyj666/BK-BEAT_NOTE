@@ -156,7 +156,7 @@ abstract final class StudioTypography {
   /// Small uppercase section label used throughout the studio chrome.
   static TextStyle overline(StudioPalette palette, {Color? color}) {
     return _style(
-      size: 9.5,
+      size: 11,
       weight: 600,
       letterSpacing: 1.1,
       height: 1.2,

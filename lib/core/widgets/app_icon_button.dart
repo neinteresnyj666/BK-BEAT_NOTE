@@ -11,7 +11,7 @@ class AppIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.selected = false,
-    this.iconSize = 18,
+    this.iconSize = 20,
     this.size = AppHitTarget.minimum,
     this.foregroundColor,
     this.selectedForegroundColor,

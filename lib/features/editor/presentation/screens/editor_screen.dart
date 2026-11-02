@@ -1,3 +1,4 @@
+import '../../../../app/widgets/studio_backdrop.dart';
 import '../widgets/score_view.dart';
 import '../widgets/editor_tools.dart';
 import '../../../playback/presentation/playback_controller.dart';
@@ -141,60 +142,59 @@ class EditorScreen extends ConsumerWidget {
         child: Scaffold(
           backgroundColor: palette.background,
           body: SafeArea(
-            child: Column(
-              children: <Widget>[
-                EditorMasthead(
-                  state: state,
-                  onUndo: controller.undo,
-                  onRedo: controller.redo,
-                  onShowHelp: () => showStudioHelp(context),
-                ),
-                EditorTransportBar(
-                  state: state,
-                  onTempoChanged: controller.setTempo,
-                  onTimeSignatureChanged: requestTimeSignature,
-                ),
-                AppToolbar(
-                  height: 48,
-                  color: palette.background,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: context.isCompact
-                        ? AppSpacing.md
-                        : AppSpacing.lg,
-                  ),
-                  child: EditorScoreHeader(
+            child: StudioBackdrop(
+              child: Column(
+                children: <Widget>[
+                  EditorMasthead(
                     state: state,
-                    onGridChanged: controller.setGrid,
-                    onAddMeasure: controller.addMeasure,
-                    onZoomIn: controller.zoomIn,
-                    onZoomOut: controller.zoomOut,
-                    onZoomReset: () => controller.setZoomPercent(100),
+                    onUndo: controller.undo,
+                    onRedo: controller.redo,
+                    onShowHelp: () => showStudioHelp(context),
                   ),
-                ),
-                const EditorTools(),
-                Expanded(
-                  child: _ScoreAndGrid(
-                    grid: EditorWorkspace(
+                  EditorTransportBar(
+                    state: state,
+                    onTempoChanged: controller.setTempo,
+                    onTimeSignatureChanged: requestTimeSignature,
+                  ),
+                  AppToolbar(
+                    height: 56,
+                    color: Colors.transparent,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: context.isCompact ? AppSpacing.md : 28,
+                    ),
+                    child: EditorScoreHeader(
                       state: state,
-                      onMeasureTap: controller.selectMeasure,
-                      onCellTap: (NotationCell cell) {
-                        controller.addNote(
-                          measureId: cell.measure.id,
-                          instrument: cell.instrument,
-                          tick: cell.tick,
-                        );
-                      },
-                      onCellContext: openNoteMenu,
+                      onGridChanged: controller.setGrid,
+                      onAddMeasure: controller.addMeasure,
+                      onZoomIn: controller.zoomIn,
+                      onZoomOut: controller.zoomOut,
+                      onZoomReset: () => controller.setZoomPercent(100),
                     ),
                   ),
-                ),
-                EditorSelectionBar(
-                  state: state,
-                  onArticulationChanged: controller.setArticulation,
-                  onDeleteSelected: controller.removeSelectedNote,
-                ),
-                const EditorStatusBar(),
-              ],
+                  Expanded(
+                    child: _ScoreAndGrid(
+                      grid: EditorWorkspace(
+                        state: state,
+                        onMeasureTap: controller.selectMeasure,
+                        onCellTap: (NotationCell cell) {
+                          controller.addNote(
+                            measureId: cell.measure.id,
+                            instrument: cell.instrument,
+                            tick: cell.tick,
+                          );
+                        },
+                        onCellContext: openNoteMenu,
+                      ),
+                    ),
+                  ),
+                  EditorSelectionBar(
+                    state: state,
+                    onArticulationChanged: controller.setArticulation,
+                    onDeleteSelected: controller.removeSelectedNote,
+                  ),
+                  const EditorStatusBar(),
+                ],
+              ),
             ),
           ),
         ),
@@ -215,30 +215,71 @@ class _ScoreAndGridState extends State<_ScoreAndGrid> {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      SizedBox(
-        height: 34,
-        child: Row(
-          children: [
-            const SizedBox(width: 16),
-            for (final item in [
-              ('both', 'Score + grid'),
-              ('score', 'Score'),
-              ('grid', 'Grid'),
-            ])
-              TextButton(
-                onPressed: () => setState(() => view = item.$1),
-                child: Text(
-                  item.$2,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: view == item.$1
-                        ? context.studio.textPrimary
-                        : context.studio.textDisabled,
+      // На desktop действия и режимы стоят на одной линии, как в референсе.
+      // На телефоне команды получают отдельную прокручиваемую строку.
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxWidth < 780;
+          final modes = Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final item in [
+                ('both', 'Score + grid'),
+                ('score', 'Score'),
+                ('grid', 'Grid'),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: TextButton(
+                    onPressed: () => setState(() => view = item.$1),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(72, 36),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      backgroundColor: view == item.$1
+                          ? context.studio.textPrimary
+                          : Colors.transparent,
+                      foregroundColor: view == item.$1
+                          ? context.studio.background
+                          : context.studio.textPrimary,
+                      side: BorderSide(
+                        color: view == item.$1
+                            ? context.studio.textPrimary
+                            : context.studio.borderStrong,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      textStyle: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    child: Text(item.$2),
                   ),
                 ),
-              ),
-          ],
-        ),
+            ],
+          );
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              compact ? 12 : 28,
+              6,
+              compact ? 12 : 28,
+              0,
+            ),
+            child: compact
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [modes, const EditorTools()],
+                  )
+                : Row(
+                    children: [
+                      modes,
+                      const SizedBox(width: 32),
+                      const Expanded(child: EditorTools()),
+                    ],
+                  ),
+          );
+        },
       ),
       Expanded(
         child: view == 'grid'
@@ -252,7 +293,7 @@ class _ScoreAndGridState extends State<_ScoreAndGrid> {
                       children: [
                         const ScoreView(),
                         SizedBox(
-                          height: (constraints.maxHeight - 226)
+                          height: (constraints.maxHeight - 200)
                               .clamp(280, 1200)
                               .toDouble(),
                           child: widget.grid,

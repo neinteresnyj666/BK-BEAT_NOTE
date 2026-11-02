@@ -15,7 +15,7 @@ abstract final class NotationMetrics {
   static const double maxZoom = 1.6;
   static const double rowHeight = 58;
   static const double compactRowHeight = 52;
-  static const double rowLabelWidth = 104;
+  static const double rowLabelWidth = 120;
   static const double compactRowLabelWidth = 96;
   static const double beatNumberBaseline = 16;
 }

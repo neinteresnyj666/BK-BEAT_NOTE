@@ -73,22 +73,31 @@ class EditorScoreHeader extends StatelessWidget {
                   ),
                 )
               else ...<Widget>[
-                Text(
-                  'MEASURE',
-                  style: StudioTypography.overline(
-                    palette,
-                    color: palette.textDisabled,
+                Container(
+                  height: 38,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: palette.borderStrong),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        'MEASURE',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: palette.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 18),
+                      Text(
+                        measure,
+                        style: StudioTypography.figure(palette, size: 14),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                Text(
-                  measure,
-                  style: StudioTypography.figure(
-                    palette,
-                    size: 12,
-                  ).copyWith(color: palette.textPrimary),
-                ),
-                const SizedBox(width: AppSpacing.lg),
+                const SizedBox(width: 24),
                 Text(
                   'GRID',
                   style: StudioTypography.overline(
@@ -129,7 +138,7 @@ class EditorScoreHeader extends StatelessWidget {
                   label: 'Add measure',
                   icon: Icons.add_rounded,
                   variant: AppButtonVariant.secondary,
-                  size: AppButtonSize.compact,
+                  size: AppButtonSize.regular,
                   onPressed: onAddMeasure,
                 ),
             ],

@@ -29,11 +29,13 @@ class EditorSelectionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final StudioPalette palette = context.studio;
     return Container(
-      height: 48,
+      height: 42,
+      margin: EdgeInsets.symmetric(horizontal: context.isCompact ? 10 : 18),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       decoration: BoxDecoration(
         color: palette.surface,
-        border: Border(top: BorderSide(color: palette.border)),
+        border: Border.all(color: palette.border),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {

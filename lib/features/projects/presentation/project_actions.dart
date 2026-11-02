@@ -270,6 +270,10 @@ class _ProjectActionsState extends ConsumerState<ProjectActions> {
       children: [
         IconButton(
           tooltip: 'Save project',
+          style: IconButton.styleFrom(
+            shape: const CircleBorder(),
+            side: BorderSide(color: context.studio.borderStrong),
+          ),
           onPressed: busy ? null : () => run(() => action('save')),
           icon: const Icon(Icons.save_outlined, size: 20),
         ),

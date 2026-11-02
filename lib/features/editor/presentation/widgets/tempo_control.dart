@@ -56,7 +56,7 @@ class TempoControl extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadii.xs),
                 hoverColor: palette.hoverOverlay,
                 child: SizedBox(
-                  width: 58,
+                  width: context.isCompact ? 58 : 72,
                   height: 36,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

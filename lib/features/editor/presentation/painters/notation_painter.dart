@@ -65,17 +65,29 @@ class NotationPainter extends CustomPainter {
       Paint()
         ..color = layout.index.isEven ? palette.canvasRaised : palette.canvas,
     );
-    canvas.drawRect(
-      headerRect,
-      Paint()..color = selected ? palette.surfaceElevated : palette.surface,
+    final tab = RRect.fromRectAndRadius(
+      headerRect.deflate(.5),
+      const Radius.circular(10),
     );
-
-    if (selected) {
-      canvas.drawRect(
-        Rect.fromLTWH(layout.left, 0, layout.width, 1.5),
-        Paint()..color = palette.accent.withValues(alpha: 0.82),
-      );
-    }
+    canvas.drawRRect(
+      tab,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            selected ? palette.surfaceElevated : palette.surface,
+            palette.canvas,
+          ],
+        ).createShader(headerRect),
+    );
+    canvas.drawRRect(
+      tab,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = selected ? palette.textSecondary : palette.borderStrong
+        ..strokeWidth = .8,
+    );
 
     _paintMeasureHeader(canvas, layout, selected);
     _paintBeatLabels(canvas, layout, selected);
